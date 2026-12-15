@@ -19,7 +19,7 @@
   display: flex;
   align-items: flex-end;
   padding: var(--space-5);
-  background: #dcdbd5;
+  background: var(--placeholder);
 }
 
 .influencer__text {
@@ -84,6 +84,14 @@
 }
 
 /* ---------- Instagram ---------- */
+.influencer--feed {
+  margin-top: 0;
+}
+
+.influencer--feed .influencer__feed-head {
+  margin-top: 0;
+}
+
 .influencer__feed-head {
   display: flex;
   flex-wrap: wrap;

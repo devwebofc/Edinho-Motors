@@ -7,7 +7,7 @@ import { useId } from 'react'
 const COLORS = {
   branco: '#f4f5f7',
   prata: '#c3c9d2',
-  preto: '#1d2433',
+  preto: '#1c1c1c',
   cinza: '#7c8594',
   vermelho: '#c9302c',
   azul: '#2453c9',
@@ -69,9 +69,9 @@ const SHAPES = {
 export default function VehicleArt({ category = 'hatch', color, tone = 'light', className = '' }) {
   const uid = useId().replace(/:/g, '')
   const fill = colorHex(color)
-  const bgA = tone === 'dark' ? '#1a2336' : '#eef1f5'
-  const bgB = tone === 'dark' ? '#111315' : '#e4e1d9'
-  const tire = '#141a26'
+  const bgA = tone === 'dark' ? '#242424' : '#f1f1f1'
+  const bgB = tone === 'dark' ? '#0c0c0c' : '#e1e1e1'
+  const tire = '#121212'
   const rim = '#aab2bf'
 
   const bg = (

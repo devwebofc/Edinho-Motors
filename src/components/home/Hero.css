@@ -1,5 +1,25 @@
 .hero {
-  padding-top: var(--space-7);
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* silhueta da logo ao fundo */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: min(1400px, 140vw);
+  aspect-ratio: 900 / 273;
+  translate: -50% -50%;
+  background: url('/img/logo-white.png') center / contain no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.hero > .container {
+  position: relative;
 }
 
 .hero__meta {
@@ -9,7 +29,7 @@
   gap: var(--space-2) var(--space-5);
   width: 100%;
   padding-bottom: var(--space-4);
-  border-bottom: var(--hair) solid var(--line);
+  border-bottom: var(--hair) solid var(--line-dark);
 }
 
 .hero__head {
@@ -32,11 +52,44 @@
 }
 
 .hero__lead {
-  color: var(--graphite);
+  color: var(--on-dark-muted);
+}
+
+.hero__edinho {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border: var(--hair) solid var(--line-dark);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--dur-fast);
+}
+
+.hero__edinho:hover {
+  border-color: var(--on-dark);
+}
+
+.hero__avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.hero__edinho strong {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.hero__edinho small {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--on-dark-muted);
 }
 
 .hero__links {
-  border-top: var(--hair) solid var(--line-strong);
+  border-top: var(--hair) solid var(--line-dark);
 }
 
 .hero__links a {
@@ -44,17 +97,22 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding-block: 0.9rem;
-  border-bottom: var(--hair) solid var(--line-strong);
+  border-bottom: var(--hair) solid var(--line-dark);
   font-size: var(--fs-sm);
   transition: color var(--dur-fast);
 }
 
 .hero__links a:hover {
-  color: var(--moss);
+  color: var(--on-dark);
+  padding-left: 6px;
+}
+
+.hero__links a {
+  transition: padding var(--dur-base) var(--ease-out);
 }
 
 .hero__links .num {
-  color: var(--muted);
+  color: var(--on-dark-muted);
   font-size: var(--fs-xs);
 }
 
@@ -65,7 +123,7 @@
 }
 
 .hero__media .vehicle-art {
-  background: var(--placeholder);
+  background: #1a1a1a;
 }
 
 .hero__search {
@@ -73,9 +131,17 @@
   z-index: 2;
   display: grid;
   margin: calc(var(--space-6) * -1) var(--space-3) 0;
-  border: var(--hair) solid var(--line);
+  --line: rgba(0, 0, 0, 0.1);
+  --moss: var(--black);
+  --moss-ink: #fff;
   border-radius: var(--radius);
   background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__search .meta {
+  color: var(--muted);
 }
 
 .hero__field {
@@ -104,6 +170,15 @@
 
 .hero__field:focus-within {
   background: var(--stone);
+}
+
+.hero__search .btn--dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+.hero__search .btn--dark:hover {
+  background: var(--graphite);
 }
 
 .hero__submit {

@@ -11,11 +11,11 @@ import './Header.css'
 export default function Header({ settings, services }) {
   const links = [
     { to: '/estoque', label: 'Estoque' },
-    { to: '/#servicos', label: 'Serviços', menu: true },
+    { to: '/servicos', label: 'Serviços', menu: true },
     { to: '/vendidos', label: 'Vendidos!' },
-    { to: '/#edinho', label: 'O Edinho' },
-    { to: '/#como-funciona', label: 'Como funciona' },
-    { to: '#contato', label: 'Contato' },
+    { to: '/como-funciona', label: 'Como funciona' },
+    { to: '/o-edinho', label: 'O Edinho' },
+    { to: '/contato', label: 'Contato' },
   ]
   const [open, setOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(true)
@@ -33,7 +33,7 @@ export default function Header({ settings, services }) {
       <header className={['header', scrolled && 'is-scrolled', hidden && !open && 'is-hidden'].filter(Boolean).join(' ')}>
         <div className="container header__bar">
           <Link to="/" className="header__logo" aria-label={`${settings.siteName}: início`}>
-            <Logo image={settings.logo} name={settings.siteName} />
+            <Logo image={settings.logo} name={settings.siteName} tone="light" />
           </Link>
 
           <nav className="header__nav" aria-label="Principal">
@@ -43,7 +43,7 @@ export default function Header({ settings, services }) {
                   <Link
                     to={link.to}
                     className="header__link"
-                    aria-current={(link.menu && path.startsWith('/servicos')) || path === link.to || (link.to !== '/' && path.startsWith(link.to) && !link.to.includes('#')) ? 'page' : undefined}
+                    aria-current={path === link.to || path.startsWith(`${link.to}/`) ? 'page' : undefined}
                   >
                     {link.label}
                   </Link>
@@ -61,6 +61,11 @@ export default function Header({ settings, services }) {
                             </Link>
                           </li>
                         ))}
+                        <li>
+                          <Link to="/servicos" className="header__menu-all">
+                            Ver todos os serviços <span aria-hidden="true">→</span>
+                          </Link>
+                        </li>
                       </ul>
                     </div>
                   )}
@@ -112,6 +117,11 @@ export default function Header({ settings, services }) {
                     <span className="drawer__chev" aria-hidden="true" />
                   </button>
                   <ul id="drawer-servicos" className="drawer__services" hidden={!servicesOpen}>
+                    <li>
+                      <Link to="/servicos" onClick={close} className="drawer__all" aria-current={path === '/servicos' ? 'page' : undefined}>
+                        Ver todos os serviços <span aria-hidden="true">→</span>
+                      </Link>
+                    </li>
                     {services.map((s) => (
                       <li key={s.slug}>
                         <Link

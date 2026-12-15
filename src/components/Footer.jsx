@@ -20,7 +20,7 @@ export default function Footer({ settings, services, categories }) {
   ].filter(([, url]) => url)
 
   return (
-    <footer id="contato" className="footer section--dark">
+    <footer id="rodape" className="footer section--dark">
       <div className="container footer__grid">
         <div className="footer__brand">
           <Logo image={settings.logo} name={settings.siteName} tone="light" />
@@ -60,6 +60,9 @@ export default function Footer({ settings, services, categories }) {
               </li>
             ))}
             <li>
+              <Link to="/servicos">Todos os serviços</Link>
+            </li>
+            <li>
               <Link to="/vendidos">Vendidos!</Link>
             </li>
           </ul>
@@ -67,6 +70,17 @@ export default function Footer({ settings, services, categories }) {
 
         <div className="footer__col">
           <p className="footer__title">Loja</p>
+          <ul className="footer__pages">
+            <li>
+              <Link to="/como-funciona">Como funciona</Link>
+            </li>
+            <li>
+              <Link to="/o-edinho">O Edinho</Link>
+            </li>
+            <li>
+              <Link to="/contato">Contato</Link>
+            </li>
+          </ul>
           <ul className="footer__contact">
             <li>
               <Icon name="pin" />

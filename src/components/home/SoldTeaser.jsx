@@ -15,7 +15,7 @@ export default function SoldTeaser({ sold }) {
       <div className="container">
         <header className="sec-head">
           <Reveal as="p" className="meta" variant="fade">
-            03 — Vendidos!
+            Vendidos!
           </Reveal>
           <SplitText as="h2" id="sold-teaser-title" className="sec-head__title display" text="Entrou um, saiu outro. Toda semana." />
           <Reveal delay={0.2}>

@@ -20,7 +20,7 @@ function InstagramIcon() {
 }
 
 /** Bio do Edinho, o catireiro influencer, e destaque para os Reels do Instagram. */
-export default function Influencer({ settings }) {
+export default function Influencer({ settings, bio = true }) {
   const info = settings.influencer
   if (!info) return null
   const profile = settings.social?.instagram
@@ -28,8 +28,13 @@ export default function Influencer({ settings }) {
   const quote = settings.catchphrases?.onScreen
 
   return (
-    <section id="edinho" className="influencer section section--cream" aria-labelledby="influencer-title">
+    <section
+      id="edinho"
+      className={`influencer section section--cream ${bio ? '' : 'influencer--feed'}`.trim()}
+      aria-labelledby={bio ? 'influencer-title' : 'influencer-feed-title'}
+    >
       <div className="container">
+        {bio && (
         <div className="influencer__bio">
           <Media
             image={info.portrait}
@@ -45,7 +50,7 @@ export default function Influencer({ settings }) {
 
           <div className="influencer__text">
             <Reveal as="p" className="meta" variant="fade">
-              04 — {info.role}
+              {info.role}
             </Reveal>
             <SplitText as="h2" id="influencer-title" className="influencer__title display" text={info.title} />
             <Reveal as="p" className="influencer__lead" delay={0.2}>
@@ -69,11 +74,14 @@ export default function Influencer({ settings }) {
             </Reveal>
           </div>
         </div>
+        )}
 
         <div className="influencer__feed-head">
           <div>
             <p className="meta">No Instagram{handle ? ` · ${handle}` : ''}</p>
-            <h3 className="influencer__feed-title display">{info.feedTitle}</h3>
+            <h3 id="influencer-feed-title" className="influencer__feed-title display">
+              {info.feedTitle}
+            </h3>
           </div>
           {profile && (
             <a href={profile} className="btn btn--dark" target="_blank" rel="noreferrer">

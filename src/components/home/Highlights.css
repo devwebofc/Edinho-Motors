@@ -39,14 +39,13 @@
 @media (min-width: 900px) {
   .highlights__list {
     grid-template-columns: repeat(4, 1fr);
-    border-top: var(--hair) solid var(--line-strong);
   }
 
   .highlights__item,
   .highlights__item:nth-child(n) {
     margin-top: 0;
     padding: var(--space-5) var(--space-5) 0;
-    border-top: 0;
+    border-top: var(--hair) solid var(--line-strong);
     border-left: var(--hair) solid var(--line);
   }
 

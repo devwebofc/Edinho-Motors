@@ -104,6 +104,10 @@ export function matchRoute(path) {
   if (clean === '/negociacao') return { name: 'negotiation', step: 'negocio' }
   if (clean === '/negociacao/contato') return { name: 'negotiation', step: 'contato' }
   if (clean === '/vendidos') return { name: 'sold' }
+  if (clean === '/servicos') return { name: 'services' }
+  if (clean === '/como-funciona') return { name: 'how' }
+  if (clean === '/o-edinho') return { name: 'about' }
+  if (clean === '/contato') return { name: 'contact' }
   const story = /^\/vendidos\/([\w-]+)$/.exec(clean)
   if (story) return { name: 'story', slug: story[1] }
   const serviceDeal = /^\/servicos\/([\w-]+)\/negociacao$/.exec(clean)

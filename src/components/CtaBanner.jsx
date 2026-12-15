@@ -63,7 +63,7 @@ export default function CtaBanner({ id = 'cta', title, settings, vehicle, messag
         </div>
         <div className="cta-x__visual">
           <VehiclePhoto
-            vehicle={vehicle ?? { category: 'picape', color: 'Laranja', images: [] }}
+            vehicle={vehicle ?? { category: 'picape', color: 'Prata', images: [] }}
             tone="dark"
             className="cta-x__media"
             parallax

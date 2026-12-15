@@ -94,7 +94,7 @@ button {
 }
 
 .section--dark {
-  background: var(--ink);
+  background: var(--black);
   color: var(--on-dark);
 }
 
@@ -224,7 +224,7 @@ button {
 }
 
 .section--dark .media--reveal::after {
-  background: var(--ink);
+  background: var(--black);
 }
 
 .media--reveal.is-in::after {
@@ -284,7 +284,7 @@ button {
 
 .btn--accent {
   background: var(--moss);
-  color: var(--white);
+  color: var(--moss-ink);
 }
 
 .btn--accent:hover {
@@ -306,7 +306,12 @@ button {
 .section--dark .btn--light,
 .btn--light {
   background: var(--on-dark);
-  color: var(--charcoal);
+  color: var(--black);
+}
+
+.section--dark .btn--dark:hover,
+.btn--light:hover {
+  background: #dedede;
 }
 
 .btn--ghost {
@@ -321,7 +326,7 @@ button {
 
 .section--dark .btn--ghost,
 .btn--ghost-dark {
-  border-color: rgba(250, 250, 249, 0.3);
+  border-color: rgba(255, 255, 255, 0.32);
   background: transparent;
   color: var(--on-dark);
 }
@@ -343,7 +348,7 @@ button {
 }
 
 .section--dark .btn--whats {
-  border-color: rgba(250, 250, 249, 0.3);
+  border-color: rgba(255, 255, 255, 0.32);
   color: var(--on-dark);
 }
 
@@ -509,7 +514,7 @@ button {
 }
 
 .input::placeholder {
-  color: #9aa2b1;
+  color: #9a9a9a;
 }
 
 .field__error {

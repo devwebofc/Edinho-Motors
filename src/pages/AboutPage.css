@@ -1,0 +1,83 @@
+.about-portrait {
+  position: relative;
+  max-width: 420px;
+}
+
+.about-portrait__img {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  filter: grayscale(0.15) contrast(1.05);
+}
+
+.about-portrait figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--hair) solid var(--line-dark);
+}
+
+.about-portrait__name {
+  font-size: var(--fs-lg);
+}
+
+.about-quote__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.about-quote__text {
+  margin: 0;
+}
+
+.about-quote__text p {
+  max-width: 18ch;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  font-style: italic;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.about-quote__text footer {
+  margin-top: var(--space-5);
+}
+
+.about-quote__side {
+  display: grid;
+  align-content: end;
+  gap: var(--space-6);
+}
+
+.about-quote__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--hair) solid var(--line-strong);
+}
+
+.about-quote__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) 0 0;
+}
+
+.about-quote__stats > div + div {
+  padding-left: var(--space-4);
+  border-left: var(--hair) solid var(--line);
+}
+
+.about-quote__stats dd {
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 1024px) {
+  .about-quote__grid {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: var(--space-8);
+  }
+}

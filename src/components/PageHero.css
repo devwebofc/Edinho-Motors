@@ -1,0 +1,79 @@
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-5) var(--space-7);
+}
+
+/* silhueta da logo ao fundo, bem discreta */
+.page-hero::after {
+  content: '';
+  position: absolute;
+  right: -6%;
+  bottom: -18%;
+  width: min(720px, 90vw);
+  aspect-ratio: 900 / 273;
+  background: url('/img/logo-white.png') center / contain no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero .crumbs ol {
+  color: var(--on-dark-muted);
+}
+
+.page-hero .crumbs [aria-current],
+.page-hero .crumbs a:hover {
+  color: var(--on-dark);
+}
+
+.page-hero__grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.page-hero__text {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.page-hero__title {
+  max-width: 16ch;
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+  line-height: 0.96;
+  letter-spacing: var(--tracking-headline);
+}
+
+.page-hero__intro {
+  max-width: 54ch;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--on-dark-muted);
+}
+
+@media (min-width: 1024px) {
+  .page-hero {
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .page-hero__grid {
+    grid-template-columns: 1fr minmax(300px, 420px);
+    align-items: end;
+    gap: var(--space-8);
+  }
+
+  .page-hero--wide .page-hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page-hero__actions {
+  display: grid;
+  gap: var(--space-3);
+}

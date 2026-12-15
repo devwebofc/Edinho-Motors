@@ -16,6 +16,10 @@ const SoldPage = lazy(() => import('./pages/SoldPage.jsx'))
 const SoldStoryPage = lazy(() => import('./pages/SoldStoryPage.jsx'))
 const ServicePage = lazy(() => import('./pages/ServicePage.jsx'))
 const ServiceDealPage = lazy(() => import('./pages/ServiceDealPage.jsx'))
+const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
+const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage.jsx'))
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 
 function Routes({ content }) {
   const { path } = useRouter()
@@ -29,6 +33,10 @@ function Routes({ content }) {
   if (route.name === 'story') return <SoldStoryPage slug={route.slug} content={content} />
   if (route.name === 'service-deal') return <ServiceDealPage slug={route.slug} content={content} />
   if (route.name === 'service') return <ServicePage slug={route.slug} content={content} />
+  if (route.name === 'services') return <ServicesPage content={content} />
+  if (route.name === 'how') return <HowItWorksPage content={content} />
+  if (route.name === 'about') return <AboutPage content={content} />
+  if (route.name === 'contact') return <ContactPage content={content} />
   return <NotFound />
 }
 

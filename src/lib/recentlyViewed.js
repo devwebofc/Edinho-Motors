@@ -1,8 +1,8 @@
 /*
- * Produtos vistos por último, salvos no navegador (mais recente primeiro).
- * Alimenta a seção "Vistos por último" do carrinho.
+ * Veículos vistos por último, salvos no navegador (mais recente primeiro).
+ * Alimenta "Vistos por último" no estoque e na negociação.
  */
-const KEY = 'universal:vistos'
+const KEY = 'edinho:vistos'
 const MAX = 8
 
 export function getRecentlyViewed() {

@@ -26,7 +26,7 @@ export const fallbackSettings = {
     role: 'Catireiro influencer',
     title: `${siteConfig.catchphrases.hello}. Eu sou o Edinho.`,
     bio: `Catireiro há ${years} anos. Cada carro que entra e sai da loja vira conteúdo: a avaliação, a conta da volta e a entrega da chave, tudo gravado e aberto pra quem acompanha. [SUA HISTÓRIA EM UMA FRASE: COMO COMEÇOU NA CATIRA]`,
-    portrait: null, // foto do Edinho (Sanity ou { url, alt })
+    portrait: { url: '/img/edinho.webp', alt: 'Edinho, dono da Edinho Motors', position: '50% 30%' }, // troque no Sanity
     stats: [
       { value: '24 mil', label: 'Seguidores' },
       { value: '+1.500', label: 'Catiras fechadas' },

@@ -9,7 +9,8 @@
   height: 52px;
   padding: 0 16px;
   border-radius: var(--radius-pill);
-  background: var(--charcoal);
+  border: var(--hair) solid rgba(255, 255, 255, 0.2);
+  background: var(--black);
   color: var(--on-dark);
   box-shadow: var(--shadow-lg);
   font-family: var(--font-display);
@@ -20,7 +21,12 @@
 }
 
 .whats-fab:hover {
-  background: var(--moss);
+  background: var(--graphite);
+}
+
+/* sobe quando a barra de comparação do estoque está aberta */
+body:has(.cmp-bar) .whats-fab {
+  bottom: calc(var(--space-5) + 84px);
 }
 
 .whats-fab .icon {

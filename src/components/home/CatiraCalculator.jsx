@@ -35,7 +35,7 @@ export default function CatiraCalculator({ vehicles, settings }) {
         <div className="calc__panel section--dark">
           <div className="calc__text">
             <Reveal as="p" className="meta" variant="fade">
-              02 — Minha negociação
+              Minha negociação
             </Reveal>
             <SplitText as="h2" id="calc-title" className="calc__title display" text="Quanto fica a volta?" />
             <Reveal as="p" className="calc__lead" delay={0.2}>

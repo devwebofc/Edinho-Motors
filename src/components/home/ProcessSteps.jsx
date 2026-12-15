@@ -9,7 +9,7 @@ export default function ProcessSteps({ steps }) {
       <div className="container">
         <header className="sec-head">
           <Reveal as="p" className="meta" variant="fade">
-            05 — Como funciona a troca
+            Como funciona a troca
           </Reveal>
           <SplitText as="h2" id="steps-title" className="sec-head__title display" text="Três passos entre o seu carro e o próximo." />
           <Reveal delay={0.2}>

@@ -25,7 +25,7 @@ export default function Hero({ settings, vehicles, categories }) {
   }
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero section--dark" aria-labelledby="hero-title">
       <div className="container">
         <Reveal className="hero__meta meta" variant="fade">
           <span>{settings.heroEyebrow}</span>
@@ -39,6 +39,15 @@ export default function Hero({ settings, vehicles, categories }) {
         <div className="hero__head">
           <SplitText as="h1" id="hero-title" className="hero__title display" text={settings.slogan} stagger={0.04} delay={0.1} />
           <Reveal className="hero__aside" delay={0.4}>
+            {settings.influencer?.portrait && (
+              <Link to="/o-edinho" className="hero__edinho">
+                <Media image={settings.influencer.portrait} alt="" className="hero__avatar" width={160} reveal={false} />
+                <span>
+                  <strong>{settings.catchphrases?.hello ?? 'Olá'}, eu sou o {settings.influencer.name}.</strong>
+                  <small>Conheça quem faz a sua catira →</small>
+                </span>
+              </Link>
+            )}
             <p className="hero__lead">{settings.heroLead}</p>
             <ul className="hero__links">
               <li>
@@ -64,7 +73,7 @@ export default function Hero({ settings, vehicles, categories }) {
             priority
             parallax
             delay={0.3}
-            fallback={<VehicleArt category="suv" color="Cinza" tone="light" />}
+            fallback={<VehicleArt category="suv" color="Prata" tone="dark" />}
           />
           <Reveal as="form" className="hero__search" onSubmit={search} delay={0.6} role="search" aria-label="Buscar no estoque">
             <label className="hero__field">

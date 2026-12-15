@@ -5,12 +5,12 @@ import { Link } from '../../lib/router.jsx'
 import { whatsappLink } from '../../config/site.js'
 
 /** Vitrine do estoque na home: destaques primeiro, depois os mais recentes. */
-export default function StockPreview({ vehicles, settings }) {
+export default function StockPreview({ vehicles, settings, limit = 3 }) {
   const available = vehicles.filter((v) => v.status !== 'vendido')
   const list = [
     ...available.filter((v) => v.featured),
     ...available.filter((v) => !v.featured).sort((a, b) => String(b.addedAt).localeCompare(String(a.addedAt))),
-  ].slice(0, 3)
+  ].slice(0, limit)
   const zap = settings?.catchphrases?.callZap
 
   return (
@@ -18,7 +18,7 @@ export default function StockPreview({ vehicles, settings }) {
       <div className="container">
         <header className="sec-head">
           <Reveal as="p" className="meta" variant="fade">
-            01 — Estoque · {available.length} veículos
+            Estoque · {available.length} veículos
           </Reveal>
           <SplitText as="h2" id="stock-preview-title" className="sec-head__title display" text="Chegaram e já aceitam o seu na troca." />
           <Reveal className="stock-preview__aside" delay={0.2}>
@@ -39,7 +39,7 @@ export default function StockPreview({ vehicles, settings }) {
         </header>
         <div className="v-grid">
           {list.map((v, i) => (
-            <VehicleCard key={v.slug} vehicle={v} delay={i * 0.07} />
+            <VehicleCard key={v.slug} vehicle={v} delay={(i % 3) * 0.07} financing={settings.financing} whatsapp={settings.whatsapp} />
           ))}
         </div>
       </div>

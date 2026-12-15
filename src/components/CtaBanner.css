@@ -2,7 +2,7 @@
   margin-top: calc(var(--section-y) / 2);
   padding-block: var(--space-6) var(--space-8);
   overflow: hidden;
-  background: var(--ink);
+  background: var(--black);
 }
 
 /* Faixa com os jargões do Edinho: texto fino entre traços */

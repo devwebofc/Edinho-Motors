@@ -19,6 +19,10 @@
   transition-delay: var(--d, 0s);
 }
 
+.v-card__media-wrap {
+  position: relative;
+}
+
 .v-card__media {
   position: relative;
   display: block;
@@ -40,6 +44,92 @@
   scale: 1.04;
 }
 
+/* selos sobre a foto: só o que muda a decisão (preço, reserva) */
+.v-card__tags {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.v-card__tag {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--black);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.v-card__tag.is-strong {
+  background: var(--black);
+  color: var(--white);
+}
+
+.v-card__tag.is-warn {
+  background: var(--warning);
+  color: var(--white);
+}
+
+.v-card__photos {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--white);
+  font-size: var(--fs-meta);
+  pointer-events: none;
+}
+
+.v-card__fav {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--black);
+  transition: background var(--dur-fast), color var(--dur-fast), scale var(--dur-fast);
+}
+
+.v-card__fav .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.v-card__fav:hover {
+  scale: 1.08;
+}
+
+.v-card__fav.is-on {
+  background: var(--black);
+  color: var(--white);
+}
+
+.v-card__fav.is-on .icon {
+  fill: currentColor;
+}
+
+.v-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .v-card__meta {
   display: flex;
   justify-content: space-between;
@@ -55,7 +145,7 @@
 
 .v-card__flag.is-trade,
 .v-card__flag.is-deal {
-  color: var(--moss);
+  color: var(--ink);
 }
 
 .v-card__flag.is-trade::before {
@@ -76,7 +166,7 @@
   line-height: 1.2;
 }
 
-/* o link do título cobre o card (exceto o botão) */
+/* o link do título cobre o card (exceto botões) */
 .v-card__title a::after {
   content: '';
   position: absolute;
@@ -101,6 +191,7 @@
 .v-card__specs > div {
   display: grid;
   gap: 2px;
+  min-width: 0;
   padding: var(--space-3) var(--space-3) var(--space-3) 0;
 }
 
@@ -116,27 +207,33 @@
   text-overflow: ellipsis;
 }
 
+.v-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
 .v-card__foot {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
   margin-top: auto;
   padding-top: var(--space-4);
-  border-top: var(--hair) solid transparent;
-  transition: border-color var(--dur-base);
 }
 
-.v-card__price {
+.v-card__price p:first-child {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-3);
+  column-gap: var(--space-3);
 }
 
 .v-card__price strong {
   font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-semibold);
   letter-spacing: -0.02em;
 }
 
@@ -145,19 +242,97 @@
   color: var(--muted);
 }
 
-.v-card__deal {
-  position: relative;
-  z-index: 2;
-  font-size: var(--fs-sm);
-  color: var(--graphite);
-  white-space: nowrap;
-  transition: color var(--dur-fast);
+.v-card__parcel {
+  font-size: var(--fs-xs);
+  color: var(--muted);
 }
 
-.v-card:hover .v-card__deal,
-.v-card__deal:hover,
+.v-card__parcel .num {
+  color: var(--graphite);
+}
+
+.v-card__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.v-card__zap {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: var(--hair) solid var(--line-strong);
+  border-radius: 50%;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.v-card__zap .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.v-card__zap:hover {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.v-card__deal {
+  min-height: 38px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  transition: background var(--dur-fast);
+}
+
+.v-card__deal:hover {
+  background: var(--graphite);
+}
+
 .v-card__deal.is-on {
-  color: var(--moss);
+  background: var(--positive);
+}
+
+.v-card__compare {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--graphite);
+  cursor: pointer;
+}
+
+.v-card__compare input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--black);
+}
+
+.v-card__compare.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.section--dark .v-card__deal {
+  background: var(--white);
+  color: var(--black);
+}
+
+.section--dark .v-card__flag.is-trade,
+.section--dark .v-card__flag.is-deal {
+  color: var(--on-dark);
 }
 
 .v-card.is-sold .v-card__photo {
@@ -166,6 +341,34 @@
 
 .v-card.is-sold .v-card__title {
   color: var(--muted);
+}
+
+/* ---------- Versão em lista (estoque) ---------- */
+@media (min-width: 720px) {
+  .v-card--list {
+    display: grid;
+    grid-template-columns: minmax(240px, 38%) 1fr;
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--hair) solid var(--line);
+  }
+
+  .v-card--list .v-card__meta {
+    margin-top: var(--space-1);
+  }
+
+  .v-card--list .v-card__specs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: var(--space-4);
+  }
+
+  .v-card--list .v-card__title {
+    font-size: var(--fs-xl);
+  }
+
+  .v-card--list .v-card__foot {
+    margin-top: var(--space-5);
+  }
 }
 
 /* Grade padrão de cards */
@@ -207,5 +410,11 @@
 }
 
 .stock-preview__zap:hover {
-  color: var(--moss);
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.v-grid--list {
+  grid-template-columns: 1fr !important;
+  gap: var(--space-6);
 }

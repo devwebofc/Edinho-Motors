@@ -12,7 +12,7 @@ export default function Testimonials({ testimonials }) {
       <div className="container testi__grid">
         <div className="testi__main">
           <Reveal as="p" className="meta" variant="fade">
-            06 — Quem negociou · nota {avg.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} em {testimonials.length} avaliações
+            Quem negociou · nota {avg.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} em {testimonials.length} avaliações
           </Reveal>
           <h2 id="testi-title" className="visually-hidden">
             Depoimentos

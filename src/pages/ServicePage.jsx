@@ -44,7 +44,7 @@ export default function ServicePage({ slug, content }) {
                 <Link to="/">Início</Link>
               </li>
               <li>
-                <Link to="/#servicos">Serviços</Link>
+                <Link to="/servicos">Serviços</Link>
               </li>
               <li aria-current="page">{service.title}</li>
             </ol>

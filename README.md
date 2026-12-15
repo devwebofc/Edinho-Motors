@@ -1,6 +1,20 @@
 # Edinho Motors — site de compra, venda e troca (catira)
 
-React 19 + Vite. Estoque com filtros, página do veículo com simulador de troca e financiamento,
+React 19 + Vite. Identidade em preto e branco, tirada da logo. Cada assunto tem a sua página:
+
+| Página | Rota |
+| --- | --- |
+| Início (apresentação, números, vitrine e atalhos) | `/` |
+| **Estoque** (busca, filtros com contagem, favoritos, comparação, grade/lista, parcela estimada, vistos por último) | `/estoque` |
+| Ficha do veículo | `/estoque/:slug` |
+| Serviços (lista) e cada serviço | `/servicos`, `/servicos/:slug` |
+| Vendidos! | `/vendidos` |
+| Como funciona (passo a passo, calculadora da volta, dúvidas) | `/como-funciona` |
+| O Edinho (foto, bordão, Instagram, depoimentos) | `/o-edinho` |
+| Contato (canais + mensagem pronta no WhatsApp) | `/contato` |
+| Minha negociação | `/negociacao` |
+
+Estoque com filtros, página do veículo com simulador de troca e financiamento,
 **Minha negociação** (calcula a volta: "você paga" ou "você recebe"), vitrine **Vendidos!**,
 páginas de serviço e envio da proposta para o Supabase + resumo no WhatsApp.
 
@@ -22,9 +36,10 @@ npm run build    # gera dist/
 | Nome, slogan, WhatsApp, telefone, e-mail, endereço, horário, redes | `src/config/site.js` → `siteConfig` |
 | Faixa da troca sobre a FIPE (75%–85%) e o aviso "sujeito à avaliação presencial" | `src/config/site.js` → `trade` |
 | Taxa, prazos e entrada mínima do financiamento | `src/config/site.js` → `financing` |
-| Cores (azul, laranja, verde do "você recebe"…) | `src/styles/tokens.css` |
+| Cores (preto e branco da logo; verde só no "você recebe") | `src/styles/tokens.css` |
 | Fontes | `--font-display` / `--font-body` em `tokens.css` **e** o link do Google Fonts em `index.html` |
-| Logo | `src/components/Logo.jsx` (SVG tipográfico) e `public/favicon.svg` |
+| Logo | `public/img/logo-white.png` (fundo escuro) e `logo-black.png` (fundo claro), usadas por `src/components/Logo.jsx`; ícones em `public/favicon.png` e `apple-touch-icon.png` |
+| Foto do Edinho | `public/img/edinho.webp` (campo `influencer.portrait` em `src/lib/fallbackContent.js`) |
 | Estoque, histórias e serviços de exemplo | `src/lib/vehiclesContent.js`, `soldContent.js`, `servicesContent.js` |
 | Textos da home (hero, números, passos, CTA) | `src/lib/fallbackContent.js` |
 

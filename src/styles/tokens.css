@@ -1,37 +1,40 @@
 /*
  * ============================================================
- *  TOKENS VISUAIS — Edinho Motors · "quiet luxury" automotivo
- *  Paleta restrita: pedra, branco, carvão + um único acento (musgo).
+ *  TOKENS VISUAIS — Edinho Motors
+ *  Paleta da logo: preto e branco. Cinzas neutros fazem a ponte;
+ *  verde/vermelho só aparecem quando informam ("você recebe", erro).
  *  Para trocar as fontes, ajuste também o <link> do Google Fonts
  *  no index.html.
  * ============================================================
  */
 :root {
-  /* ---------- Base ---------- */
-  --stone: #f4f3ef; /* fundo da página: off-white pedra */
-  --stone-2: #ecebe6; /* faixas de respiro / painéis */
+  /* ---------- Base: preto e branco da logo ---------- */
+  --stone: #f4f4f4; /* fundo da página: branco gelo neutro */
+  --stone-2: #e9e9e9; /* faixas de respiro / painéis */
   --white: #ffffff; /* superfícies */
-  --charcoal: #111111; /* texto principal, seções de destaque */
-  --charcoal-2: #18181b;
-  --graphite: #3f3f46; /* texto secundário forte */
-  --ash: #5f5f67; /* metadados (5,6:1 sobre a pedra) */
-  --fog: #a1a1aa; /* desabilitado / placeholders */
+  --black: #000000; /* o preto da logo: header, hero, rodapé */
+  --charcoal: #0b0b0b; /* texto principal, seções escuras */
+  --charcoal-2: #161616;
+  --graphite: #333333; /* texto secundário forte */
+  --ash: #5c5c5c; /* metadados (6:1 sobre o fundo) */
+  --fog: #a3a3a3; /* desabilitado / placeholders */
 
-  /* ---------- Acento único: verde-musgo (ações principais) ---------- */
-  --moss: #3b4a3f;
-  --moss-hover: #2e3a31;
-  --moss-tint: #e4e8e2;
+  /* ---------- Acento: o próprio preto (no claro) e o branco (no escuro) ---------- */
+  --moss: #0b0b0b;
+  --moss-hover: #2b2b2b;
+  --moss-tint: #e4e4e4;
+  --moss-ink: #ffffff; /* texto sobre o acento */
 
-  /* ---------- Semânticos (dessaturados) ---------- */
-  --positive: #3b6b4f; /* "você recebe" */
+  /* ---------- Semânticos (só onde a cor informa algo) ---------- */
+  --positive: #2f6b47; /* "você recebe" */
   --positive-soft: #e3ece6;
-  --warning: #9a7b3a;
+  --warning: #8a6a1f;
   --danger: #a33a2c;
 
   /* ---------- Aliases usados pelos componentes ---------- */
   --bg: var(--stone);
   --surface: var(--white);
-  --surface-2: var(--white);
+  --surface-2: var(--stone);
   --cream: var(--stone-2);
   --ink: var(--charcoal);
   --ink-2: var(--charcoal-2);
@@ -40,18 +43,18 @@
   --primary-ink: var(--white);
   --primary-soft: var(--stone-2);
   --accent: var(--moss);
-  --accent-ink: var(--white);
+  --accent-ink: var(--moss-ink);
   --accent-soft: var(--moss); /* botão de ação principal */
   --accent-soft-hover: var(--moss-hover);
-  --on-dark: #fafaf9;
-  --on-dark-muted: rgba(250, 250, 249, 0.62);
-  --placeholder: #e7e6e1;
+  --on-dark: #ffffff;
+  --on-dark-muted: rgba(255, 255, 255, 0.64);
+  --placeholder: #e2e2e2;
 
   /* ---------- Linhas (1px, nunca sombras pesadas) ---------- */
   --hair: 1px;
-  --line: rgba(17, 17, 17, 0.08);
-  --line-strong: rgba(17, 17, 17, 0.16);
-  --line-dark: rgba(250, 250, 249, 0.12);
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --line-dark: rgba(255, 255, 255, 0.14);
 
   /* ---------- Tipografia ---------- */
   /* Plus Jakarta Sans: títulos e texto · Space Grotesk: metadados técnicos e números */
@@ -63,7 +66,7 @@
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
-  --fw-headline: 500; /* títulos grandes: médio + tracking fechado = elegante */
+  --fw-headline: 600; /* títulos grandes: firmes como o traço da logo */
 
   --tracking-headline: -0.04em;
   --tracking-title: -0.025em;
@@ -101,7 +104,7 @@
   --radius-lg: 8px;
   --radius-pill: 999px;
   --shadow: none;
-  --shadow-lg: 0 24px 48px -24px rgba(17, 17, 17, 0.18); /* só em sobreposições */
+  --shadow-lg: 0 24px 48px -24px rgba(0, 0, 0, 0.22); /* só em sobreposições */
 
   /* ---------- Layout ---------- */
   --container: 1320px;
@@ -126,4 +129,20 @@
     --gutter: 2.5rem;
     --header-h: 84px;
   }
+}
+
+/* Dentro das seções escuras o acento vira branco (como a logo sobre o preto). */
+.section--dark,
+.header {
+  --moss: #ffffff;
+  --moss-hover: #dedede;
+  --moss-tint: rgba(255, 255, 255, 0.14);
+  --moss-ink: #000000;
+  /* os aliases precisam ser redeclarados: var() é resolvido onde a variável nasce */
+  --accent: var(--moss);
+  --accent-ink: var(--moss-ink);
+  --accent-soft: var(--moss);
+  --accent-soft-hover: var(--moss-hover);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.24);
 }
