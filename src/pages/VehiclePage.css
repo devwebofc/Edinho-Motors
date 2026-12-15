@@ -30,6 +30,14 @@ button.vp__main {
   top: var(--space-4);
   left: var(--space-4);
   z-index: 2;
+  gap: 6px;
+}
+
+/* selos em pílula branca: legíveis sobre fotos reais */
+.vp__badges .badge {
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .vp__thumbs {
