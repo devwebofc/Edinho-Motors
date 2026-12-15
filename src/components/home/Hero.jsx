@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
 import Media from '../Media.jsx'
-import VehicleArt from '../vehicle/VehicleArt.jsx'
 import SplitText from '../motion/SplitText.jsx'
 import Reveal from '../motion/Reveal.jsx'
 import { Link, useRouter } from '../../lib/router.jsx'
-import { brl } from '../../lib/negotiation.js'
+import { brl, priceLabel } from '../../lib/negotiation.js'
 import './Hero.css'
 
 const PRICE_CAPS = [30000, 60000, 90000, 120000, 160000, 250000]
@@ -17,6 +16,10 @@ export default function Hero({ settings, vehicles, categories }) {
   const available = vehicles.filter((v) => v.status !== 'vendido').length
   const city = settings.address?.city && settings.address?.state ? `${settings.address.city}/${settings.address.state}` : ''
   const years = settings.highlights?.[0]?.value
+  // "Chegou agora": o veículo mais recente que já tem foto real
+  const arrival = vehicles
+    .filter((v) => v.status !== 'vendido' && v.images?.length)
+    .sort((a, b) => String(b.addedAt).localeCompare(String(a.addedAt)))[0]
 
   const search = (e) => {
     e.preventDefault()
@@ -64,17 +67,7 @@ export default function Hero({ settings, vehicles, categories }) {
           </Reveal>
         </div>
 
-        <div className="hero__visual">
-          <Media
-            image={settings.heroImage}
-            alt=""
-            className="hero__media"
-            width={2000}
-            priority
-            parallax
-            delay={0.3}
-            fallback={<VehicleArt category="suv" color="Prata" tone="dark" />}
-          />
+        <div className={`hero__visual ${arrival ? 'has-arrival' : ''}`}>
           <Reveal as="form" className="hero__search" onSubmit={search} delay={0.6} role="search" aria-label="Buscar no estoque">
             <label className="hero__field">
               <span className="meta">Marca</span>
@@ -113,6 +106,25 @@ export default function Hero({ settings, vehicles, categories }) {
               </button>
             </div>
           </Reveal>
+          {arrival && (
+            <Reveal className="hero__arrival" delay={0.7}>
+              <Link to={`/estoque/${arrival.slug}`} className="hero__arrival-link">
+                <Media image={arrival.images[0]} alt={`${arrival.brand} ${arrival.model} ${arrival.yearModel}`} className="hero__arrival-img" width={600} reveal={false} priority />
+                <span className="hero__arrival-text">
+                  <span className="meta">Chegou agora</span>
+                  <strong>
+                    {arrival.model} <small>{arrival.version}</small>
+                  </strong>
+                  <span className="num">
+                    {arrival.yearFab}/{arrival.yearModel} · {priceLabel(arrival)}
+                  </span>
+                </span>
+                <span className="hero__arrival-go" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>
